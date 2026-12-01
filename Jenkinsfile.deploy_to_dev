@@ -1,3 +1,45 @@
+pipeline {
+    agent any
+
+    stages {
+        stage ("Deploy to DEV")
+            steps {
+                script {
+                    sh 'docker stop $(docker ps -aq) || true'
+                    sh 'docker rm $(docker ps -aq) || true'
+                    sh 'docker pull nodedev:v1.0'
+                    sh 'ocker run -d --expose 3001 -p 3001:3000 nodedev:v1.0'
+                }
+            }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // pipeline {
 //     agent any
 

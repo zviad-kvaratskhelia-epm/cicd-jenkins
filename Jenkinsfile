@@ -29,20 +29,6 @@ pipeline {
                 }
            }
         }
-        stage("deploy") {
-            steps {
-                script {
-                   sh 'docker stop $(docker ps -aq) || true'
-                   sh 'docker rm $(docker ps -aq) || true'
-                   if (env.BRANCH_NAME == "main") {
-                    sh "docker run -d --expose 3000 -p 3000:3000 nodemain:v1.0"
-                   }
-                   else {
-                    sh "docker run -d --expose 3001 -p 3001:3000 nodedev:v1.0"
-                   }
-                }
-            }
-        }
         stage("Push images") {
             environment {
                 DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
@@ -51,6 +37,7 @@ pipeline {
                 script {
                    sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                     if(env.BRANCH_NAME == "main") {
+
                         sh "docker push kvara007/nodemain:v1.0"
                     }
                     else {
@@ -59,12 +46,18 @@ pipeline {
                 }
             }
         }
+        stage("Trigger Deployment") {
+            steps {
+                if (env.BRANCH_NAME == "main") {
+                    build job "Deploy to MAIN"
+                }
+                else {
+                    build job "Deploy to DEV"
+                }
+            }
+        }
     }
 }
-
-
-
-
 
 
 

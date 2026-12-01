@@ -44,20 +44,23 @@ pipeline {
             }
         }
         stage("Push images") {
+            environment {
+                DOCKER_HUB = credentials('165a8a1f-3c08-4420-aa6b-e5c35afcf70c')
+            }
             steps {
                 script {
-                    docker.withRegistry('', '165a8a1f-3c08-4420-aa6b-e5c35afcf70c')
+                   sh "docker login -u ${DOCKER_HUB_USR} -p ${DOCKER_HUB_PSW}"
                     if(env.BRANCH_NAME == "main") {
                         sh "docker push nodemain:v1.0"
                     }
                     else {
                         sh "docker push nodedev:v1.0"
-                        }
                     }
                 }
             }
         }
     }
+}
 
 
 

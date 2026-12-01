@@ -49,7 +49,7 @@ pipeline {
             }
             steps {
                 script {
-                   sh "docker login -u ${DOCKER_HUB_USR} -p ${DOCKER_HUB_PSW}"
+                   sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                     if(env.BRANCH_NAME == "main") {
                         sh "docker push nodemain:v1.0"
                     }

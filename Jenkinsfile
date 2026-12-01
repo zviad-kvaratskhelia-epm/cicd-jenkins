@@ -34,12 +34,11 @@ pipeline {
                 DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
             }
             steps {
+                sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                 script {
-                   sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                     if(env.BRANCH_NAME == "main") {
                         sh "docker push kvara007/nodemain:v1.0"
-                    }
-                    else {
+                    } else {
                         sh "docker push kvara007/nodedev:v1.0"
                     }
                 }
@@ -47,12 +46,14 @@ pipeline {
         }
         stage("Trigger Deployment") {
             steps {
-                if (env.BRANCH_NAME == "main") {
-                    build job "Deploy to MAIN"
-                }
-                else {
-                    build job "Deploy to DEV"
-                }
+                script {
+                    if (env.BRANCH_NAME == "main") {
+                        build job: "Deploy to MAIN"
+                    }
+                    else {
+                        build job: "Deploy to DEV"
+                    }
+                }  
             }
         }
     }

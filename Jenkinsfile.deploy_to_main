@@ -4,6 +4,7 @@ pipeline {
     stages {
         stage ("Deploy to MAIN") {
             steps {
+                sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                 script {
                     sh 'docker stop $(docker ps -aq) || true'
                     sh 'docker rm $(docker ps -aq) || true'
@@ -14,7 +15,6 @@ pipeline {
         }    
     }
 }
-
 
 
 

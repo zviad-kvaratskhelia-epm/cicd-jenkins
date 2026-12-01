@@ -52,7 +52,6 @@ pipeline {
                     else {
                         sh "docker push nodedev:v1.0"
                     }
-                    }
                 }
             }
         }

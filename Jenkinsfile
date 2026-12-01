@@ -37,7 +37,6 @@ pipeline {
                 script {
                    sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                     if(env.BRANCH_NAME == "main") {
-
                         sh "docker push kvara007/nodemain:v1.0"
                     }
                     else {

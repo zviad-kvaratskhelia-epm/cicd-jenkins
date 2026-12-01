@@ -45,7 +45,7 @@ pipeline {
         }
         stage("Push images") {
             environment {
-                DOCKER_HUB = credentials('165a8a1f-3c08-4420-aa6b-e5c35afcf70c')
+                DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
             }
             steps {
                 script {

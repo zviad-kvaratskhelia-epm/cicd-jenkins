@@ -51,6 +51,7 @@ pipeline {
                         sh "docker push nodemain:v1.0"
                     else {
                         sh "docker push nodedev:v1.0"
+                        }
                     }
                 }
             }

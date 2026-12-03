@@ -4,12 +4,15 @@ pipeline {
     stages {
         stage ("Deploy to MAIN") {
             steps {
+              environment {
+                DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
+            }
                 sh "echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin"
                 script {
                     sh "docker stop $(docker ps -aq) || true"
                     sh "docker rm $(docker ps -aq) || true"
-                    sh "docker pull nodemain:v1.0"
-                    sh "docker run -d --expose 3000 -p 3000:3000 nodemain:v1.0"
+                    sh "docker pull kvara007/nodemain:v1.0"
+                    sh "docker run -d --expose 3000 -p 3000:3000 kvara007/nodemain:v1.0"
                 }
             }
         }    

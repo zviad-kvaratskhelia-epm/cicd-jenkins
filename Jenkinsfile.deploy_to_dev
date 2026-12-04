@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage ("Deploy to DEV")
+        stage ("Deploy to DEV") {
             environment {
                 DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
             }
@@ -15,6 +15,7 @@ pipeline {
                     sh 'docker run -d --expose 3001 -p 3001:3000 kvara007/nodedev:v1.0'
                 }
             }
+        }
     }
 }
 

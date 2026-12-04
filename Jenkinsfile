@@ -1,10 +1,25 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image "node:18"
+            args "-u root -v /var/run/docker.sock:/var/run/docker.sock"
+        }
+    }
 
     stages {
-        stage("checkout") {
+        stage("Checkout") {
             steps {
                 checkout scm
+            }
+        }
+        stage("Install Docker") {
+            steps {
+                sh "apt-get update && apt-get install -y docker.io"
+            }
+        }
+        stage ("Dockerfile hadolint") {
+            steps {
+                sh "docker run --rm -i hadolint/hadolint < Dockerfile"
             }
         }
         stage("build") {
@@ -12,7 +27,7 @@ pipeline {
                 sh "npm install"
             }
         }
-        stage("test") {
+        stage("Test") {
             steps {
                 sh "npm test"
             }
@@ -21,13 +36,22 @@ pipeline {
            steps {
                 script {
                     if (env.BRANCH_NAME == "main") {
-                        sh "docker build -t nodemain:v1.0 ."
+                        sh "docker build -t kvara007/nodemain:v1.0 ."
                     }
                     else {
-                        sh "docker build -t nodedev:v1.0 ."
+                        sh "docker build -t kvara007/nodedev:v1.0 ."
                     }
                 }
            }
+        }
+        stage("Scan docker image with trivy") {
+            steps {
+                script {
+                def image = env.BRANCH_NAME == "main" ? "kvara007/nodemain:v1.0" : "kvara007/nodedev:v1.0"
+                sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:latest image \
+                --severity HIGH,CRITICAL ${image}"
+                }
+            }
         }
         stage("Push images") {
             environment {

@@ -33,7 +33,7 @@ pipeline {
             steps {
                 script {
                 def image = env.BRANCH_NAME == "main" ? "kvara007/nodemain:v1.0" : "kvara007/nodedev:v1.0"
-                sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/Library/Caches:/root/.cache/ image \
+                sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/Library/Caches:/root/.cache/ ${image} \
                 --severity LAW,MEDIUM,HIGH,CRITICAL alpine:latest ${image}"
                  }
             }

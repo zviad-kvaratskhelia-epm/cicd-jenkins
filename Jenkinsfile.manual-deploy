@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage ("Deploy Manually")
+        stage ("Deploy Manually") {
             environment {
                 DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
             }
@@ -21,7 +21,7 @@ pipeline {
             }
         }
     }
-
+}
 
 
 

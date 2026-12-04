@@ -11,6 +11,11 @@ pipeline {
                 checkout scm
             }
         }
+        stage("Install Docker") {
+            steps {
+                sh:"apt-get update && apt-get install -y docker.io"
+            }
+        }
         stage ("Dockerfile hadolint") {
             steps {
                 sh "docker run --rm -i hadolint/hadolint < Dockerfile"

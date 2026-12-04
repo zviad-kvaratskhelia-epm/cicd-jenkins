@@ -16,7 +16,7 @@ pipeline {
                     sh 'docker stop $(docker ps -aq) || true'
                     sh 'docker rm $(docker ps -aq) || true'
                     sh "docker pull ${img}"
-                    sh 'docker run --name ${containerName} -d -p ${port} ${img}'
+                    sh "docker run --name ${containerName} -d -p ${port}:3000 ${img}"
                 }
             }
         }

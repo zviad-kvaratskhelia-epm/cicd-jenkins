@@ -11,7 +11,7 @@ pipeline {
                 script {
                     def containerName = "node${params.ENVIRONMENT}"
                     def port = "${params.ENVIRONMENT}" == "main" ? "3000" : "3001"
-                    def img = "${params.ENVIRONMENT}" == "main" ? "kvara007/nodemain:${IMAGE_TAG}" : "kvara007/nodedev:${IMAGE_TAG}"
+                    def img = "${params.ENVIRONMENT}" == "main" ? "kvara007/nodemain:${params.IMAGE_TAG}" : "kvara007/nodedev:${params.IMAGE_TAG}"
 
                     sh 'docker stop $(docker ps -aq) || true'
                     sh 'docker rm $(docker ps -aq) || true'

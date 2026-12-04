@@ -21,13 +21,20 @@ pipeline {
            steps {
                 script {
                     if (env.BRANCH_NAME == "main") {
-                        sh "docker build -t nodemain:v1.0 ."
+                        sh "docker build -t kvara007/nodemain:v1.0 ."
                     }
                     else {
-                        sh "docker build -t nodedev:v1.0 ."
+                        sh "docker build -t kvara007/nodedev:v1.0 ."
                     }
                 }
            }
+        }
+        stage("Scan docker image with trivy") {
+            steps {
+                def image = env.BRANCH_NAME == "main" ? "kvara007/nodemain:v1.0" : "kvara007/nodedev:v1.0"
+                sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/Library/Caches:/root/.cache/ image \
+                --severity LAW,MEDIUM,HIGH,CRITICAL alpine:latest ${image}"
+            }
         }
         stage("Push images") {
             environment {

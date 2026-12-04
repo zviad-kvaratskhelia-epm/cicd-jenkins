@@ -1,7 +1,7 @@
 pipeline {
     agent {
         docker {
-            image 'node:26-bookworm'
+            image 'node:16'
         }
     }
 

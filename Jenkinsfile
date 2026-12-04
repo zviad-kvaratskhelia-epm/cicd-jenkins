@@ -2,9 +2,14 @@ pipeline {
     agent any
 
     stages {
-        stage("checkout") {
+        stage("Checkout") {
             steps {
                 checkout scm
+            }
+        }
+        stage ("Dockerfile hadolint") {
+            steps {
+                sh "docker run --rm -i hadolint/hadolint < Dockerfile"
             }
         }
         stage("build") {
@@ -12,7 +17,7 @@ pipeline {
                 sh "npm install"
             }
         }
-        stage("test") {
+        stage("Test") {
             steps {
                 sh "npm test"
             }

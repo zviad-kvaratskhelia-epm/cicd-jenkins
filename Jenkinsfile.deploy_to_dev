@@ -9,8 +9,8 @@ pipeline {
             steps {
                 sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
                 script {
-                    sh 'docker stop $(docker ps -aq) || true'
-                    sh 'docker rm $(docker ps -aq) || true'
+                    sh 'docker stop nodemain || true'
+                    sh 'docker rm nodemain || true'
                     sh 'docker pull kvara007/nodedev:v1.0'
                     sh 'docker run -d --expose 3001 -p 3001:3000 kvara007/nodedev:v1.0'
                 }

@@ -13,7 +13,7 @@ pipeline {
         }
         stage("Install Docker") {
             steps {
-                sh "apt-get update && apt-get install -y docker.io"
+                sh "apt update && apt install -y docker.io"
             }
         }
         stage ("Dockerfile hadolint") {

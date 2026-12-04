@@ -1,0 +1,71 @@
+pipeline {
+    agent any
+
+    stages {
+        stage ("Deploy Manually")
+            environment {
+                DOCKER_HUB = credentials('a51e741e-c20a-44e5-a1b9-eb0a3415a059')
+            }
+            steps {
+                sh 'echo ${DOCKER_HUB_PSW} | docker login -u ${DOCKER_HUB_USR} --password-stdin'
+                script {
+                    def containerName = "node${params.ENVIRONMENT}"
+                    def port = "${params.ENVIRONMENT}" == "main" ? "3000" : "3001"
+                    def img = "${params.ENVIRONMENT}" == "main" ? "kvara007/nodemain:${IMAGE_TAG}" : "kvara007/nodedev:${IMAGE_TAG}"
+
+                    sh 'docker stop $(docker ps -aq) || true'
+                    sh 'docker rm $(docker ps -aq) || true'
+                    sh "docker pull ${img}"
+                    sh "docker run ${containerName} -d -p ${port} ${img}"
+                }
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// pipeline {
+//     agent any
+
+//     stages {
+//         stage("Deploy MAIN/DEV application") {
+//         steps {
+//         script {
+//             def containerName = "node${params.ENVIRONMENT}"
+//             def imageName = params.ENVIRONMENT == "main" ? "nodemain:${params.IMAGE_TAG}" : "nodedev:${params.IMAGE_TAG}"
+//             def port = params.ENVIRONMENT == "main" ? "3000" : "3001"
+//             withCredentials([usernamePassword(
+//                     credentialsId: 'c56850e3-4517-420b-b6e1-1f7d78eee9ba',
+//                     usernameVariable: 'USER',
+//                     passwordVariable: 'PASS'
+//                 )]) {
+//             sh "docker stop ${containerName} || true"
+//             sh "docker rm ${containerName} || true"
+//             sh "docker run -d --name ${containerName} -p ${port}:3000 ${imageName}" }
+//                 }
+//             }
+//         }
+//     }
+// }
